@@ -6,8 +6,11 @@
 
 \<p align="center">   \<strong>Monitor · Connect · Analyze · Control\</strong> \</p>
 
-\<p align="center">   \<img src="[https://img.shields.io/badge/MCU-STM32H743-blue](https://img.shields.io/badge/MCU-STM32H743-blue)"/>   \<img src="[https://img.shields.io/badge/Hardware-Custom%20Designed-orange](https://img.shields.io/badge/Hardware-Custom%20Designed-orange)"/>   \<img src="[https://img.shields.io/badge/Development-Under%20Development-yellow](https://img.shields.io/badge/Development-Under%20Development-yellow)"/> \</p>
-
+<p align="center">
+  <img src="https://img.shields.io/badge/MCU-STM32H743-blue" />
+  <img src="https://img.shields.io/badge/Hardware-Custom%20Designed-orange" />
+  <img src="https://img.shields.io/badge/Development-Under%20Development-yellow" />
+</p>
 ---
 
 ## 01. SYSTEM OVERVIEW
