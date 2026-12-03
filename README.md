@@ -1,4 +1,4 @@
-# SENTINEL
+# Sentinel
 
 ### Industrial Monitoring, Data Acquisition & Control Platform
 
@@ -27,7 +27,7 @@ The platform is being developed around a high-performance central controller and
 Sentinel is designed to provide a scalable solution that connects field-level measurements to local interfaces, industrial PLCs, and centralized data management systems.
 
 <p align="center">
-  <img src="Documentation/Architecture/system-architecture.png" width="95%" alt="Sentinel System Architecture">
+  <img src="Media\Picture\SENTINEL-Architecture.png" width="95%" alt="Sentinel System Architecture">
 </p>
 
 ## 02. MODULAR SENSOR NETWORK
@@ -52,14 +52,14 @@ Each node can be designed for a specific sensor type, measurement range, communi
 
 This modular approach allows new sensor types and measurement capabilities to be added without redesigning the main controller.
 
-<p align="center">
+<!-- <p align="center">
   <img src="Documentation/Architecture/sensor-node-architecture.png" width="90%" alt="Sentinel Custom Sensor Nodes">
-</p>
+</p> -->
 
 ## 03. MAIN CONTROLLER HARDWARE
 
 <p align="center">
-  <img src="Hardware/Images/board-top.jpg" width="90%" alt="Sentinel Main Controller PCB">
+  <img src="Media\Picture\Sentinel_Overview.png" width="90%" alt="Sentinel Main Controller PCB">
 </p>
 
 ### Processing Unit
@@ -94,12 +94,12 @@ This modular approach allows new sensor types and measurement capabilities to be
 The main controller PCB has been custom-designed for the Sentinel platform.
 
 <p align="center">
-  <img src="Hardware/Images/pcb-3d-top.png" width="85%" alt="Sentinel PCB 3D View">
+  <img src="Media\Picture\PCB_3D.png" width="85%" alt="Sentinel PCB 3D View">
 </p>
 
 <p align="center">
-  <img src="Hardware/Images/pcb-top.png" width="48%" alt="PCB Top View">
-  <img src="Hardware/Images/pcb-bottom.png" width="48%" alt="PCB Bottom View">
+  <img src="Media\Picture\PCB_Top.png" width="48%" alt="PCB Top View">
+  <img src="Media\Picture\PCB_Bottom.png" width="48%" alt="PCB Bottom View">
 </p>
 
 ## 04. SENSOR COMPATIBILITY
@@ -130,17 +130,17 @@ Additional sensor types can be integrated by developing suitable sensor nodes wi
 
 Sensor compatibility depends on the electrical interface, measurement range, signal-conditioning requirements, and corresponding firmware implementation.
 
-<p align="center">
+<!-- <p align="center">
   <img src="Media/Images/sensor-types.png" width="90%" alt="Industrial Sensor Categories">
-</p>
+</p> -->
 
 ## 05. COMMUNICATION & CONNECTIVITY
 
 The main controller incorporates multiple wired and wireless communication interfaces for connecting sensor nodes, industrial equipment, and external systems.
 
-<p align="center">
+<!-- <p align="center">
   <img src="Hardware/Images/communication-blocks.png" width="90%" alt="Sentinel Communication Interfaces">
-</p>
+</p> -->
 
 ### Ethernet
 
@@ -187,9 +187,9 @@ The hardware interfaces are incorporated into the main controller design. Their 
 
 ### Modbus TCP over Ethernet
 
-<p align="center">
+<!-- <p align="center">
   <img src="Documentation/Architecture/plc-integration.png" width="95%" alt="Sentinel PLC Integration Architecture">
-</p>
+</p> -->
 
 **Development Status: Planned**
 
@@ -209,9 +209,9 @@ This architecture allows Sentinel to act as a data acquisition gateway between f
 
 ### Microsoft SQL Server
 
-<p align="center">
+<!-- <p align="center">
   <img src="Documentation/Architecture/data-management.png" width="95%" alt="Sentinel Data Management Architecture">
-</p>
+</p> -->
 
 **Development Status: Planned**
 
@@ -234,9 +234,9 @@ The final communication protocol and server-side architecture are yet to be impl
 
 **Development Status: Pending**
 
-<p align="center">
+<!-- <p align="center">
   <img src="Media/Images/windows-application-preview.png" width="95%" alt="Sentinel Windows Application Concept">
-</p>
+</p> -->
 
 A dedicated Windows desktop application is planned to provide a centralized graphical interface for monitoring, configuring, and managing Sentinel devices.
 
@@ -258,9 +258,9 @@ The application is intended to provide users with convenient access to current a
 
 **Development Status: Pending**
 
-<p align="center">
+<!-- <p align="center">
   <img src="Documentation/Architecture/automation-workflow.png" width="95%" alt="Sentinel Automation Workflow">
-</p>
+</p> -->
 
 Sentinel is intended to support configurable monitoring rules and event-driven communication with industrial PLCs.
 
