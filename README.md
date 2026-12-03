@@ -3,7 +3,7 @@
 ### Industrial Monitoring, Data Acquisition & Control Platform
 
 <p align="center">
-  <img src="Media/Images/sentinel-hero.jpg" width="95%" alt="Sentinel Industrial Monitoring Platform">
+  <img src="Media/Picture/Sentinel_title.png" width="95%" alt="Sentinel Industrial Monitoring Platform">
 </p>
 
 <p align="center">
