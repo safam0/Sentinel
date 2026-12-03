@@ -2,58 +2,67 @@
 
 ### Industrial Monitoring, Data Acquisition & Control Platform
 
-\<p align="center">   \<img src="Media/Images/sentinel-hero.jpg" width="95%" alt="Sentinel Industrial Monitoring Platform"/> \</p>
+\<p align="center">
+&#x20; \<img src="Media/Images/sentinel-hero.jpg" width="95%" alt="Sentinel Industrial Monitoring Platform"/>
+\</p>
 
-\<p align="center">   \<strong>Monitor · Connect · Analyze · Control\</strong> \</p>
+\<p align="center">
+&#x20; \<strong>Monitor · Connect · Analyze · Control\</strong>
+\</p>
 
-<p align="center">
-  <img src="https://img.shields.io/badge/MCU-STM32H743-blue" />
-  <img src="https://img.shields.io/badge/Hardware-Custom%20Designed-orange" />
-  <img src="https://img.shields.io/badge/Development-Under%20Development-yellow" />
-</p>
+\<p align="center">
+&#x20; \<img src="[https://img.shields.io/badge/MCU-STM32H743-blue](https://img.shields.io/badge/MCU-STM32H743-blue)" alt="STM32H743"/>
+&#x20; \<img src="[https://img.shields.io/badge/Hardware-Custom%20Designed-orange](https://img.shields.io/badge/Hardware-Custom%20Designed-orange)" alt="Custom Hardware"/>
+&#x20; \<img src="[https://img.shields.io/badge/Development-Under%20Development-yellow](https://img.shields.io/badge/Development-Under%20Development-yellow)" alt="Under Development"/>
+\</p>
+
 ---
 
 ## 01. SYSTEM OVERVIEW
 
-Sentinel is a modular industrial monitoring and data acquisition platform designed to collect, process, visualize and manage data from a wide range of industrial and environmental sensors.
+Sentinel is a modular industrial monitoring and data acquisition platform designed to collect, process, visualize and manage data from distributed sensors and industrial equipment.
 
-The platform consists of a central processing unit and a network of custom-designed sensor nodes. These nodes acquire measurement data and transmit it to the main unit through supported wired and wireless communication technologies.
+The system combines a high-performance central controller with custom-designed sensor nodes, providing a scalable architecture for environmental monitoring, industrial measurement, data logging and PLC integration.
 
-Sentinel is designed to provide connectivity between field-level sensors, industrial PLCs, centralized databases and monitoring applications.
+\<p align="center">
+&#x20; \<img src="Documentation/Architecture/system-architecture.png" width="95%" alt="Sentinel System Architecture"/>
+\</p>
 
-\<p align="center">   \<img src="Documentation/Architecture/system-architecture.png" width="95%" alt="Sentinel System Architecture"/> \</p>
-
-## 02. SYSTEM ARCHITECTURE
+## 02. MODULAR SENSOR NETWORK
 
 ### Main Controller
 
-The central unit manages sensor data acquisition, communication, visualization, data processing and interaction with external industrial systems.
+The central unit acts as the processing and communication gateway of the Sentinel platform. It is responsible for collecting measurements from sensor nodes, managing system data, local visualization and communication with external industrial systems.
 
 ### Custom Sensor Nodes
 
-Dedicated sensor interface boards are being developed as part of the Sentinel ecosystem.
+Sentinel is designed around a distributed sensor architecture. Dedicated custom-designed electronic boards act as sensor nodes, interfacing with different measurement devices, acquiring their data and transmitting measurements to the central controller.
 
-Each node is designed to interface with different sensor types, acquire measurement data and transmit it to the central unit.
+Each node can be developed for a specific application, sensor type or measurement requirement. This approach makes it possible to expand the system without redesigning the main controller.
 
-The modular node architecture allows different sensor configurations to be developed for specific industrial applications without redesigning the main controller.
+\<p align="center">
+&#x20; \<img src="Documentation/Architecture/sensor-node-architecture.png" width="90%" alt="Sentinel Custom Sensor Nodes"/>
+\</p>
 
-\<p align="center">   \<img src="Documentation/Architecture/sensor-node-architecture.png" width="90%" alt="Custom Sensor Node Architecture"/> \</p>
+## 03. MAIN CONTROLLER HARDWARE
 
-### Centralized Data Processing
+\<p align="center">
+&#x20; \<img src="Hardware/Images/board-top.jpg" width="90%" alt="Sentinel Main Controller PCB"/>
+\</p>
 
-The main controller is intended to collect measurements from multiple nodes, organize the acquired data and make it available to local displays, industrial controllers and remote monitoring systems.
+### Processing Unit
 
-## 03. MAIN HARDWARE
-
-\<p align="center">   \<img src="Hardware/Images/board-top.jpg" width="90%" alt="Sentinel Main Controller PCB"/> \</p>
-
-### Processing & Memory
-
-- **MCU:** STM32H743IIT6
-- **Core:** Arm Cortex-M7
+- **Microcontroller:** STM32H743IIT6
+- **Architecture:** Arm Cortex-M7
 - **Maximum CPU Frequency:** 480 MHz
-- **External SDRAM:** IS42S32400F-6BL (16 MB)
-- **QSPI Flash:** W25Q128JVSIQ (128 Mbit)
+
+### External Memory
+
+- **SDRAM:** IS42S32400F-6BL
+- **SDRAM Capacity:** 16 MB
+- **SDRAM Interface:** 32-bit FMC
+- **QSPI Flash:** W25Q128JVSIQ
+- **QSPI Flash Capacity:** 128 Mbit (16 MB)
 
 ### Display & User Interface
 
@@ -62,166 +71,182 @@ The main controller is intended to collect measurements from multiple nodes, org
 - Touch panel interface
 - LCD power and backlight control
 
-### Storage
+### Data Storage
 
-- External SDRAM for runtime memory
+- External SDRAM for runtime memory and graphical operations
 - QSPI Flash for non-volatile storage
 - MicroSD card interface for data logging
 
-## 04. SENSOR INTERFACES
+### PCB Design
 
-Sentinel is designed to support a broad range of measurement applications through its custom sensor node architecture.
+\<p align="center">   \<img src="Hardware/Images/pcb-3d-top.png" width="85%" alt="Sentinel PCB 3D View"/> \</p>
 
-Supported sensor categories are intended to include temperature sensors such as RTD, PT100, PT1000 and thermocouples; humidity and environmental sensors; absolute and differential pressure sensors; flow meters and flow transmitters; liquid and material level sensors; gas detection sensors; vibration and acceleration sensors; proximity and position sensors; light intensity sensors; and industrial electrical measurement devices for voltage and current.
+\<p align="center">   \<img src="Hardware/Images/pcb-top.png" width="48%" alt="PCB Top View"/>   \<img src="Hardware/Images/pcb-bottom.png" width="48%" alt="PCB Bottom View"/> \</p>
 
-The platform is also intended to accommodate industrial signal types such as 4–20 mA and 0–10 V, as well as digital sensor interfaces and communication-based measurement devices.
+## 04. SENSOR COMPATIBILITY
 
-Additional sensor types and application-specific interfaces can be supported through custom-designed sensor nodes and appropriate signal-conditioning circuits.
+Sentinel is designed to accommodate a wide range of industrial and environmental measurement applications through its modular sensor-node architecture.
 
-\<p align="center">   \<img src="Media/Images/sensor-types.png" width="90%" alt="Supported Sensor Categories"/> \</p>
+The intended sensor coverage includes temperature sensors such as PT100, PT1000, RTDs and thermocouples; humidity and environmental sensors; absolute and differential pressure sensors; flow meters and flow transmitters; liquid and material level sensors; gas detection sensors; vibration and acceleration sensors; proximity and position sensors; light intensity sensors; and electrical measurement devices for voltage and current.
+
+The sensor-node architecture is also intended to support industrial signal types such as 4–20 mA and 0–10 V, along with digital sensor interfaces and communication-based measurement devices.
+
+Additional sensor types can be accommodated through application-specific sensor nodes and suitable analog front-end and signal-conditioning circuits.
+
+\<p align="center">
+&#x20; \<img src="Media/Images/sensor-types.png" width="90%" alt="Industrial Sensor Categories"/>
+\</p>
 
 ## 05. COMMUNICATION & CONNECTIVITY
 
-The main controller incorporates multiple communication interfaces for integration with sensor nodes, industrial equipment and external systems.
+The main controller incorporates multiple wired and wireless communication interfaces for connectivity with sensor nodes, industrial equipment and external systems.
 
-\<p align="center">   \<img src="Hardware/Images/communication-blocks.png" width="90%" alt="Communication Interfaces"/> \</p>
+\<p align="center">
+&#x20; \<img src="Hardware/Images/communication-blocks.png" width="90%" alt="Sentinel Communication Interfaces"/>
+\</p>
 
-**Ethernet**
+### Ethernet
 
 - LAN8742AI-CZ Ethernet PHY
 - RMII interface to STM32H743
-- Network connectivity for industrial communication and remote data exchange
+- Ethernet network connectivity
 
-**RS485**
+### Isolated RS485
 
-- Galvanically isolated RS485 interface
-- ISO1410BDWR transceiver
-- Intended for industrial communication and wired sensor-node connectivity
+- ISO1410BDWR isolated transceiver
+- Differential serial communication
+- Intended for industrial networks and wired sensor-node connectivity
 
-**LoRa**
+### LoRa
 
 - RA-01SC-I wireless module
 - SPI interface
-- Long-range wireless communication for distributed sensor nodes
+- Designed for long-range communication with distributed sensor nodes
 
-**ESP32-C6**
+### ESP32-C6
 
 - ESP32-C6-WROOM-1
 - Wi-Fi connectivity
 - Bluetooth Low Energy
-- IEEE 802.15.4-based wireless communication, including Zigbee support
+- IEEE 802.15.4 wireless communication
+- Zigbee support
 
-**USB Type-C**
+### USB Type-C
 
 - USB 2.0 Full-Speed interface
-- Device connectivity and development support
+- USB device connectivity
+- Development and service connectivity
 
-**Display Interface**
+### Display Interface
 
 - RGB LCD interface
-- Touch interface over I2C
+- LTDC synchronization signals
+- I2C touch interface
 
 ## 06. INDUSTRIAL PLC INTEGRATION
 
-### Modbus TCP
+### Modbus TCP over Ethernet
 
-\<p align="center">   \<img src="Documentation/Architecture/plc-integration.png" width="95%" alt="Sentinel PLC Integration"/> \</p>
+\<p align="center">
+&#x20; \<img src="Documentation/Architecture/plc-integration.png" width="95%" alt="Sentinel PLC Integration Architecture"/>
+\</p>
 
-Sentinel is planned to communicate with industrial PLC systems over Ethernet using Modbus TCP.
+**Planned integration**
 
-The intended integration includes:
+Sentinel is intended to communicate with industrial PLC systems through Modbus TCP over Ethernet.
 
-- Reading and exchanging measurement values.
-- Publishing sensor-node data to PLC registers.
-- Monitoring PLC and device status.
-- Exchanging commands and control signals.
-- Triggering predefined PLC operations based on measurement conditions.
+The planned functionality includes exchanging measurement values, exposing sensor data through Modbus registers, monitoring PLC and device status, and transmitting predefined control requests.
 
-This architecture enables Sentinel to act as a data acquisition and monitoring interface between distributed sensors and industrial automation systems.
+This architecture is intended to connect distributed sensor measurements with industrial automation systems.
 
-## 07. DATA MANAGEMENT & SQL SERVER
+## 07. CENTRALIZED DATA MANAGEMENT
 
-\<p align="center">   \<img src="Documentation/Architecture/data-management.png" width="95%" alt="Sentinel Data Management Architecture"/> \</p>
+### Microsoft SQL Server
 
-Planned integration with Microsoft SQL Server for centralized measurement storage and historical data management.
+\<p align="center">
+&#x20; \<img src="Documentation/Architecture/data-management.png" width="95%" alt="Sentinel Data Management Architecture"/>
+\</p>
 
-The intended capabilities include:
+**Planned integration**
 
-- Automatic measurement data transmission.
-- Centralized database storage.
-- Historical measurement records.
-- Timestamped sensor data.
-- Remote data access and monitoring.
-- Integration with external applications.
+Sentinel is intended to support centralized measurement storage using Microsoft SQL Server.
 
-The network and database integration architecture is under development.
+Planned capabilities include automatic measurement uploads, timestamped records, historical data storage, centralized data management and access to measurement information from external applications.
+
+The final network and database communication architecture is yet to be implemented.
 
 ## 08. WINDOWS MONITORING APPLICATION
 
 **Development Status: Pending**
 
-\<p align="center">   \<img src="Media/Images/windows-application-preview\.png" width="95%" alt="Sentinel Windows Application Concept"/> \</p>
+\<p align="center">
+&#x20; \<img src="Media/Images/windows-application-preview\.png" width="95%" alt="Sentinel Windows Application Concept"/>
+\</p>
 
-A dedicated Windows desktop application is planned to provide a centralized interface for monitoring, configuring and managing Sentinel devices.
+A dedicated Windows desktop application is planned to provide a graphical interface for monitoring, configuring and managing Sentinel devices.
 
 Planned features:
 
-- Real-time sensor monitoring.
-- Live charts and historical trends.
-- Multiple sensor-node management.
-- Device configuration and monitoring.
-- SQL Server integration.
-- Alarm and event management.
-- Data visualization and reporting.
+- Real-time sensor monitoring
+- Live measurement charts
+- Historical data visualization
+- Sensor-node management
+- Device configuration
+- SQL Server integration
+- Alarm and event monitoring
+- Measurement reporting
 
 ## 09. AUTOMATION & EVENT-DRIVEN CONTROL
 
 **Development Status: Pending**
 
-\<p align="center">   \<img src="Documentation/Architecture/automation-workflow\.png" width="95%" alt="Automation and Control Workflow"/> \</p>
+\<p align="center">
+&#x20; \<img src="Documentation/Architecture/automation-workflow\.png" width="95%" alt="Sentinel Automation Workflow"/>
+\</p>
 
-Sentinel is intended to support configurable monitoring conditions and event-driven interactions with industrial PLCs.
+Sentinel is intended to support configurable monitoring rules and event-driven communication with industrial PLCs.
 
-**Example: Temperature-Based Control**
+**Example: Temperature-Based Automation**
 
-When a measured temperature exceeds a predefined threshold, Sentinel can generate an event and communicate the corresponding command or control request to the connected PLC through Modbus TCP.
+When a measured temperature exceeds a predefined threshold, Sentinel can generate an event and send a corresponding control request to the connected PLC through Modbus TCP.
 
-The PLC can then execute a predefined operation, such as activating a cooling system, controlling a relay or triggering an industrial alarm.
+The PLC can then execute a predefined operation, such as activating a cooling system or triggering an alarm.
 
-The control architecture will include configurable thresholds, event handling and communication monitoring, while safety-critical control remains under the PLC's authority.
+Safety-critical control decisions will remain under the authority of the PLC.
 
 ## 10. MECHANICAL DESIGN
 
 **Development Status: Pending — After Hardware Validation**
 
-The mechanical enclosure will be designed following completion of hardware validation and system testing.
+The mechanical enclosure will be designed after hardware validation and system testing.
 
-The enclosure design will consider display integration, PCB mounting, electrical connections, thermal management and industrial installation requirements.
+The enclosure design will consider PCB mounting, display integration, external connectors, thermal management and industrial installation requirements.
 
 ## 11. DEVELOPMENT ROADMAP
 
-| Development Area               | Status      |
-| ------------------------------ | ----------- |
-| Main Hardware Design           | Completed   |
-| PCB Manufacturing              | Completed   |
-| PCB Assembly                   | Completed   |
-| Custom Sensor Node Design      | Planned     |
-| SDRAM Integration              | In Progress |
-| Display Integration            | In Progress |
-| Main Firmware Development      | In Progress |
-| Sensor Node Firmware           | Planned     |
-| Wireless Node Communication    | Planned     |
-| Ethernet / Network Integration | Planned     |
-| Modbus TCP / PLC Integration   | Planned     |
-| SQL Server Integration         | Planned     |
-| Windows Monitoring Application | Pending     |
-| Automation & Control Functions | Pending     |
-| Hardware Validation            | Pending     |
-| Mechanical Enclosure           | Pending     |
+| Development Area                | Status      |
+| ------------------------------- | ----------- |
+| Main Controller Hardware Design | Completed   |
+| PCB Manufacturing               | Completed   |
+| PCB Assembly                    | Completed   |
+| SDRAM Integration               | In Progress |
+| Display Integration             | In Progress |
+| Main Controller Firmware        | In Progress |
+| Custom Sensor Node Design       | Planned     |
+| Sensor Node Firmware            | Planned     |
+| Wireless Node Communication     | Planned     |
+| Ethernet Firmware Integration   | Planned     |
+| Modbus TCP / PLC Integration    | Planned     |
+| SQL Server Integration          | Planned     |
+| Windows Monitoring Application  | Pending     |
+| Automation & Control Functions  | Pending     |
+| Hardware Validation             | Pending     |
+| Mechanical Enclosure Design     | Pending     |
 
 ---
 
 \<p align="center">
-&#x20; \<strong>SENTINEL\</strong>\<br/>
+&#x20; \<strong>SENTINEL\</strong>
+&#x20; \<br/>
 &#x20; Industrial Connectivity · Distributed Data Acquisition · Embedded Control
 \</p>
